@@ -1,0 +1,59 @@
+<section id="contact" class="section section--surface contact">
+  <div class="container">
+    <div class="contact__wrapper">
+      <div class="contact__info reveal">
+        <span class="section__label">Контакты</span>
+        <h2>Давайте обсудим<br>ваш проект</h2>
+        <p>Расскажите о вашей задаче - мы предложим решение и оценим сроки. Ответим в течение 24 часов.</p>
+
+        <div class="contact__details">
+          <div class="contact__detail">
+            <div class="contact__detail-icon">
+              {% include "partials/icons/_mail.html" %}
+            </div>
+            <span>give.me.money@nexora.ru</span>
+          </div>
+          <div class="contact__detail">
+            <div class="contact__detail-icon">
+              {% include "partials/icons/_phone.html" %}  
+            </div>
+            <span>8 (800) 555-35-35</span>
+          </div>
+          <div class="contact__detail">
+            <div class="contact__detail-icon">
+                {% include "partials/icons/_location.html" %} 
+            </div>
+            <span>г. Вологда, улица Мира, 96</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact__form-card reveal">
+        <form method="post" action="{% url 'applications:submit' %}">
+          {% csrf_token %}
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="{{ application_form.name.id_for_label }}">Имя</label>
+              {{ application_form.name }}
+            </div>
+            <div class="form-group">
+              <label for="{{ application_form.contact.id_for_label }}">Контакт</label>
+              {{ application_form.contact }}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="{{ application_form.message.id_for_label }}">Сообщение</label>
+            {{ application_form.message }}
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--lg form-submit">
+            {% include "partials/icons/_send.html" %}
+            Отправить заявку
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

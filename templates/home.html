@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Nexora - Цифровые решения для бизнеса{% endblock %}
+{% block description %}Разработка сайтов, веб-приложений и backend-систем. Современный дизайн, надёжная архитектура, поддержка проектов.{% endblock %}
+
+{% block content %}
+  {% include "partials/_header.html" %}
+
+  <main>
+    {% include "partials/_hero.html" %}
+    {% include "partials/_services.html" %}
+    {% include "partials/_process.html" %}
+    {% include "partials/_why.html" %}
+    {% include "partials/_contact.html" %}
+  </main>
+
+  {% include "partials/_footer.html" %}
+{% endblock %}
